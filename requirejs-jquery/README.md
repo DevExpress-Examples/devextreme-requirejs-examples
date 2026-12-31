@@ -14,7 +14,7 @@ This [jQuery](http://jquery.com/) example displays DevExtreme widgets that load 
  cd requirejs-jquery
  ```
 
-3. Install the required modules. This command will also convert the DevExtreme package to the AMD module format by using the npm postinstall script.
+3. Install the required modules. This command will also convert the DevExtreme package to the AMD module format by using the npm postinstall script. The script first uses [esbuild](https://esbuild.github.io/) to compile DevExtreme to ES2017, because the RequireJS conversion tool cannot parse newer syntax.
  ``` text
  npm install
  ```

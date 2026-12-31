@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "description": "DevExtreme with RequireJS and jQuery example",
   "dependencies": {
-    "devextreme": "23.1.15",
+    "devextreme": "26.2.3",
+    "esbuild": "^0.28.2",
     "jquery": "^3.5.1",
     "r.js": "^1.0.3",
     "requirejs": "^2.2.0"
   },
   "scripts": {
-    "postinstall": "r_js -convert node_modules/devextreme/cjs devextreme_amd && r_js -convert node_modules/@devextreme/runtime/cjs/inferno @devextreme/runtime/inferno_amd"
+    "postinstall": "esbuild \"node_modules/devextreme/cjs/**/*.js\" \"node_modules/devextreme/cjs/**/*.json\" --loader:.json=copy --outbase=node_modules/devextreme/cjs --outdir=node_modules/.devextreme-es2017 --target=es2017 --log-level=warning && r_js -convert node_modules/.devextreme-es2017 devextreme_amd"
   },
   "author": "Developer Express Inc.",
   "license": "MIT"
